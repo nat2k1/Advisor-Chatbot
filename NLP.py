@@ -14,9 +14,13 @@ def check_and_download(resource):
         find(f'corpora/{resource}')
         print(f"'{resource}' is already downloaded.")
     except LookupError:
-        print(f"'{resource}' not found. Downloading now...")
-        download(resource)
-        print(f"'{resource}' downloaded successfully.")
+        try:
+            find(f'corpora/{resource}.zip')
+            print(f"'{resource}' is already downloaded.")
+        except LookupError:
+            print(f"'{resource}' not found. Downloading now...")
+            download(resource)
+            print(f"'{resource}' downloaded successfully.")
 
 check_and_download('wordnet')
 check_and_download('stopwords')

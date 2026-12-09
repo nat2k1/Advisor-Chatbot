@@ -2,13 +2,15 @@ import re
 import NLP
 import numpy as np
 import json
+from pathlib import Path
+from nltk.corpus import wordnet
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 # Assuming existing functions: tokenize, removeStopWords, lemmatize, bagOfWords
 
 def preprocess_input(input_text):
-    input _text = clean(input_text)
+    input_text = clean_text(input_text)
     tokens = NLP.tokenize(input_text)
     tokens = NLP.removeStopWords(tokens)
     processed_tokens = []
@@ -93,7 +95,7 @@ def find_most_similar(input_vector, test_set, similarity_threshold=0.5):
         return None, None
 
 def process_input_to_find_answer(input_text):
-    testDataSet = r"D:\Github\AI_Chatbot\Data\Data\Test Dataset.json" # path will change based where we each have dataset stored
+    testDataSet = Path(__file__).parent / "Data" / "Data" / "Test Dataset.json"
     preprocessed_input = preprocess_input(input_text)
     print(f"Preprocessed input: {preprocessed_input}")
     input_vector = NLP.vectorize(preprocessed_input)

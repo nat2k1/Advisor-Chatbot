@@ -50,18 +50,20 @@ Start by cloning this repository to your local machine:
 git clone https://github.com/nat2k1/Advisor-Chatbot.git
 cd Advisor-Chatbot
 ```
-### 2. Install Required Dependencies
+### 2. Install Required Dependencies (Windows)
 
-Make sure you have Python installed. Then, install the required libraries:
-```bash
-pip install -r requirements.txt
+Use Python 3.12, then create and install into a virtual environment from PowerShell:
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m nltk.downloader wordnet stopwords
 ```
 
 ### 3. Running the Chatbot
 
-To launch the chatbot, simply run:
-```bash
-python Chatbot.py
+Launch it from the repository root:
+```powershell
+.\.venv\Scripts\python.exe Chatbot.py
 ```
 
 ### 4. Training the Model (Optional)
